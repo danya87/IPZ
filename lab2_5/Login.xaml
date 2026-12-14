@@ -1,0 +1,40 @@
+<Window
+    Background="{DynamicResource WindowBackground}"
+    Height="520"
+    ResizeMode="NoResize"
+    Title="Банкомат — вхід"
+    Width="460"
+    WindowStartupLocation="CenterScreen"
+    x:Class="lab2_5.Login"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Window.Resources>
+        <ResourceDictionary Source="styles.xaml" />
+    </Window.Resources>
+    <Grid>
+        <Border Margin="30" Style="{StaticResource CardStyle}">
+            <StackPanel>
+                <TextBlock Style="{StaticResource TitleStyle}" Text="Банкомат" />
+                <TextBlock Style="{StaticResource MutedStyle}" Margin="0,0,0,16" Text="Введіть дані картки, щоб увійти в систему." />
+
+                <TextBlock Style="{StaticResource LabelStyle}" Text="Номер картки (16 цифр)" />
+                <TextBox IsEnabled="{Binding IsIdle}" MaxLength="19" Text="{Binding CardNumber, UpdateSourceTrigger=PropertyChanged}" x:Name="CardTextBox" />
+
+                <TextBlock Style="{StaticResource LabelStyle}" Text="Термін дії (ММ/РР)" />
+                <TextBox IsEnabled="{Binding IsIdle}" MaxLength="5" Text="{Binding ValidThru, UpdateSourceTrigger=PropertyChanged}" />
+
+                <TextBlock Style="{StaticResource LabelStyle}" Text="CVC (3 цифри)" />
+                <PasswordBox IsEnabled="{Binding IsIdle}" MaxLength="3" PasswordChanged="CvcBox_PasswordChanged" x:Name="CvcBox" />
+
+                <TextBlock Style="{StaticResource ErrorStyle}" Text="{Binding ErrorText}" />
+                <ProgressBar IsIndeterminate="True" Margin="0,0,0,8" Visibility="{Binding IsBusy, Converter={StaticResource BoolToVis}}" />
+
+                <Button
+                    Click="LoginButton_Click"
+                    Content="Увійти"
+                    IsDefault="True"
+                    IsEnabled="{Binding IsIdle}" />
+            </StackPanel>
+        </Border>
+    </Grid>
+</Window>
